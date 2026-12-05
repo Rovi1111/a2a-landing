@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Страница не найдена — A2A Маркет</title>
+  <meta name="robots" content="noindex">
+  <script>
+    // GitHub Pages отдаёт 404.html по любому несуществующему адресу, поэтому
+    // относительные ссылки нужно считать от корня сайта. Для адреса вида
+    // https://user.github.io/repo/... корень — /repo/, для своего домена — /.
+    (function () {
+      var parts = location.pathname.split('/').filter(Boolean);
+      var root = /\.github\.io$/i.test(location.hostname) && parts.length ? '/' + parts[0] + '/' : '/';
+      document.write('<base href="' + root + '">');
+    })();
+  </script>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="index.html" aria-label="A2A Маркет — на главную">
+      <svg class="logo-mark" viewBox="0 0 40 40" width="40" height="40" aria-hidden="true" focusable="false"><rect width="40" height="40" rx="9" fill="#2F7A52"/><path d="M11 15h17m-5-5 5 5-5 5M29 25H12m5-5-5 5 5 5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="logo-text"><span class="logo-name">A2A Маркет</span><span class="logo-tagline">агентный маркетплейс закупок</span></span>
+    </a>
+  </div>
+</header>
+<main id="main" class="notfound">
+  <div class="container container-narrow">
+    <p class="code">404</p>
+    <h1>Такой страницы нет</h1>
+    <p class="lead">Возможно, ссылка устарела или в адресе опечатка.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="index.html">На главную</a>
+      <a class="btn btn-secondary" href="index.html#apply">Оставить заявку</a>
+    </div>
+  </div>
+</main>
+</body>
+</html>

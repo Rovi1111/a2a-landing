@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A2A Маркет — закупки и КП с поддержкой ИИ-агентов</title>
+  <meta name="description" content="A2A Маркет помогает закупщикам и поставщикам обрабатывать заявки, сравнивать условия и согласовывать сделки в рамках заданных правил. Открыт приём заявок на подключение.">
+  <meta name="theme-color" content="#2F7A52">
+  <meta property="og:title" content="A2A Маркет — агентный маркетплейс закупок">
+  <meta property="og:description" content="Закупки и коммерческие предложения с поддержкой ИИ-агентов. Открыт приём заявок на подключение.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/img/deal-feed-lg.webp">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap">
+  <link rel="preload" as="image" href="assets/img/deal-feed-sm.webp" imagesrcset="assets/img/deal-feed-sm.webp 800w, assets/img/deal-feed-lg.webp 1400w" imagesizes="(min-width: 1024px) 600px, 100vw" fetchpriority="high">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script>document.documentElement.classList.add('js');</script>
+  <script src="assets/js/config.js" defer></script>
+  <script src="assets/js/app.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Перейти к содержимому</a>
+
+<!-- 1. Шапка -->
+<header class="site-header" id="top">
+  <div class="container header-inner">
+    <a class="logo" href="#top" aria-label="A2A Маркет — в начало страницы">
+      <svg class="logo-mark" viewBox="0 0 40 40" width="40" height="40" aria-hidden="true" focusable="false"><rect width="40" height="40" rx="9" fill="#2F7A52"/><path d="M11 15h17m-5-5 5 5-5 5M29 25H12m5-5-5 5 5 5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="logo-text">
+        <span class="logo-name" data-config="brand.name">A2A Маркет</span>
+        <span class="logo-tagline" data-config="brand.tagline">агентный маркетплейс закупок</span>
+      </span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span class="menu-toggle-bars" aria-hidden="true"></span>
+      <span class="menu-toggle-label">Меню</span>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="Основная навигация">
+      <ul>
+        <li><a href="#product">Продукт</a></li>
+        <li><a href="#how">Как работает</a></li>
+        <li><a href="#pricing">Тарифы</a></li>
+        <li><a href="#apply">Заявка</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+  <!-- 2. Первый экран -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="container hero-grid">
+      <div class="hero-text">
+        <h1 id="hero-title">Закупки и коммерческие предложения с&nbsp;поддержкой <span class="nowrap">ИИ-агентов</span></h1>
+        <p class="lead">A2A Маркет помогает закупщикам и поставщикам обрабатывать заявки, сравнивать условия и согласовывать сделки в рамках заданных правил.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#pricing">Выбрать подписку</a>
+          <a class="btn btn-secondary" href="#how">Как работает продукт</a>
+        </div>
+        <p class="hero-note"><span class="dot" aria-hidden="true"></span>Открыт приём заявок на подключение</p>
+        <p class="hero-video" data-show-if="demoVideoUrl" hidden>
+          <a class="text-link" data-config-href="demoVideoUrl" href="#" target="_blank" rel="noopener">Смотреть видео о продукте</a>
+        </p>
+      </div>
+      <figure class="browser hero-shot">
+        <div class="browser-bar" aria-hidden="true"><span></span><span></span><span></span></div>
+        <img src="assets/img/deal-feed-sm.webp"
+             srcset="assets/img/deal-feed-sm.webp 800w, assets/img/deal-feed-lg.webp 1400w"
+             sizes="(min-width: 1024px) 600px, 100vw"
+             width="1400" height="1048" fetchpriority="high" decoding="async"
+             alt="Переговорная лента сделки в A2A Маркет: коммерческие предложения агентов поставщиков, ответ поставщика из письма и контрпредложения со скидкой 4,52%. У каждого сообщения отметки проверок «состояние» и «мандат».">
+        <figcaption>Пример сделки в интерфейсе A2A Маркет</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 3. Проблема -->
+  <section class="section section-alt" id="problem" aria-labelledby="problem-title">
+    <div class="container">
+      <h2 id="problem-title">Где теряется время и деньги в закупке</h2>
+      <div class="grid-2">
+        <article class="card">
+          <h3>Закупщик</h3>
+          <p>Сводит предложения из почты, Excel и звонков, уточняет характеристики, сам считает полную стоимость с доставкой и сроками.</p>
+        </article>
+        <article class="card">
+          <h3>Поставщик</h3>
+          <p>Вручную разбирает запросы, ищет позиции в каталоге и 1С, проверяет цены и остатки, согласует скидки и исключения.</p>
+        </article>
+      </div>
+
+      <h3 class="subhead">К чему это приводит</h3>
+      <ul class="consequences">
+        <li>
+          <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M12 3 2 20h20L12 3Z"/><path d="M12 10v4M12 17h.01"/></svg>
+          Ошибки в цене, количестве или упаковке
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="m9 9 6 6M15 9l-6 6"/></svg>
+          Неподходящие позиции
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M4 13h4l2 3h4l2-3h4"/><path d="M4 13 6.5 5h11L20 13v6H4v-6Z"/></svg>
+          Пропущенные запросы
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.3M12 17h.01"/></svg>
+          Неясный статус согласования
+        </li>
+      </ul>
+
+      <div class="grid-2 stats">
+        <div class="stat">
+          <p class="stat-value">59,7%</p>
+          <p class="stat-label">поставщиков сталкивались с ошибками в КП за 30 дней <span class="muted">(n = 67)</span></p>
+        </div>
+        <div class="stat">
+          <p class="stat-value">34%</p>
+          <p class="stat-label">закупщиков назвали главным последствием сдвиг сроков закупки или работ <span class="muted">(n = 38)</span></p>
+        </div>
+      </div>
+      <p class="source">Опрос участников закупок, 105 ответов, 2026. Плюс 25 интервью.</p>
+    </div>
+  </section>
+
+  <!-- 4. Продукт -->
+  <section class="section" id="product" aria-labelledby="product-title">
+    <div class="container">
+      <h2 id="product-title">Два агента и движок правил</h2>
+      <p class="section-lead">Агенты действуют по мандату компании. Каждое действие проходит проверки «состояние» и «мандат», решения записываются в журнал.</p>
+      <div class="grid-3">
+        <article class="card feature">
+          <h3>Агент покупателя</h3>
+          <p>Разбирает заявку из текста или Excel, уточняет позиции, выбирает поставщиков, сравнивает предложения по стоимости, доставке, срокам и оплате, запрашивает улучшение условий.</p>
+        </article>
+        <article class="card feature">
+          <h3>Агент поставщика</h3>
+          <p>Обрабатывает входящий запрос, сопоставляет позиции с каталогом, готовит КП по правилам компании, отвечает на торг в пределах лимита.</p>
+        </article>
+        <article class="card feature">
+          <h3>Движок правил</h3>
+          <p>Проверяет цену, скидку, маржу, остатки и полномочия; спорные случаи передаёт сотруднику; всё фиксирует в журнале.</p>
+        </article>
+      </div>
+      <p class="ai-note">Языковые модели (YandexGPT, GigaChat, локальная модель) разбирают текст и объясняют результат. Цены, скидки и остатки считает движок правил, а не модель.</p>
+
+      <h3 class="subhead">Что это даёт компании</h3>
+      <ul class="benefits">
+        <li>Меньше ошибок в КП</li>
+        <li>Соблюдение коммерческих условий</li>
+        <li>Сопоставимые предложения</li>
+        <li>Прозрачный статус заявки</li>
+        <li>И дополнительно — экономия времени на рутине</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 5. Как работает -->
+  <section class="section section-alt" id="how" aria-labelledby="how-title">
+    <div class="container">
+      <h2 id="how-title">Как работает: одна сделка от запроса до закрытия</h2>
+      <p class="section-lead">Пример одной сделки. На каждом шаге видно, что делает система и где решение остаётся за человеком.</p>
+
+      <ol class="stages" aria-label="Этапы сделки">
+        <li><span class="stage-check" aria-hidden="true"></span>Запрос</li>
+        <li><span class="stage-check" aria-hidden="true"></span>Предложения</li>
+        <li><span class="stage-check" aria-hidden="true"></span>Торг</li>
+        <li><span class="stage-check" aria-hidden="true"></span>Выбор</li>
+        <li><span class="stage-check" aria-hidden="true"></span>Заказ</li>
+        <li><span class="stage-check" aria-hidden="true"></span>Исполнение</li>
+        <li><span class="stage-check" aria-hidden="true"></span>Закрытие</li>
+      </ol>
+
+      <ol class="timeline">
+        <li class="step has-shot reveal">
+          <div class="step-marker" aria-hidden="true">1</div>
+          <div class="step-body">
+            <h3>Запрос</h3>
+            <dl class="roles">
+              <div><dt>Делает система</dt><dd>Модель разбирает загруженную заявку на позиции. Агент отмечает поставщиков, в каталоге которых нашлись эти позиции.</dd></div>
+              <div><dt>Участвует человек</dt><dd>Снабженец проверяет позиции и условия, выбирает поставщиков и отправляет запрос.</dd></div>
+            </dl>
+          </div>
+          <figure class="browser step-shot">
+            <div class="browser-bar" aria-hidden="true"><span></span><span></span><span></span></div>
+            <img src="assets/img/new-request-sm.webp" srcset="assets/img/new-request-sm.webp 800w, assets/img/new-request-lg.webp 1600w" sizes="(min-width: 1024px) 560px, 100vw" width="1600" height="753" loading="lazy" decoding="async"
+                 alt="Форма нового запроса: разобранные позиции заявки с количеством, условия с бюджетом и датой поставки, список поставщиков с подсказками агента.">
+            <figcaption>Пример сделки в интерфейсе A2A Маркет</figcaption>
+          </figure>
+        </li>
+
+        <li class="step reveal">
+          <div class="step-marker" aria-hidden="true">2</div>
+          <div class="step-body">
+            <h3>Предложения</h3>
+            <dl class="roles">
+              <div><dt>Делает система</dt><dd>Агенты поставщиков готовят КП по своим каталогам и правилам. Все КП собираются в одной сделке в сопоставимом виде.</dd></div>
+              <div><dt>Участвует человек</dt><dd>Поставщик вне площадки получает запрос письмом и отвечает; его ответ добавляется в сделку.</dd></div>
+            </dl>
+          </div>
+        </li>
+
+        <li class="step has-shot reveal">
+          <div class="step-marker" aria-hidden="true">3</div>
+          <div class="step-body">
+            <h3>Торг</h3>
+            <dl class="roles">
+              <div><dt>Делает система</dt><dd>Агент покупателя просит скидку 4,52%. Агент поставщика сам даёт 3% в пределах лимита. Движок отдельно проверяет, что маржа не ниже минимальной.</dd></div>
+              <div><dt>Участвует человек</dt><dd>Остаток скидки уходит руководителю продаж готовой карточкой — решение за ним.</dd></div>
+            </dl>
+            <p class="rule"><span class="rule-code">ПР-2</span> Остаток скидки сверх лимита → руководителю продаж</p>
+            <p class="note">Скидка до 3% и согласование КП свыше 50 000 ₽ — пример настроек, параметры задаёт компания.</p>
+          </div>
+          <figure class="browser step-shot">
+            <div class="browser-bar" aria-hidden="true"><span></span><span></span><span></span></div>
+            <img src="assets/img/escalation-sm.webp" srcset="assets/img/escalation-sm.webp 800w, assets/img/escalation-lg.webp 1600w" sizes="(min-width: 1024px) 560px, 100vw" width="1600" height="303" loading="lazy" decoding="async"
+                 alt="Карточка решения по правилу ПР-2 «Остаток скидки»: агент дал 3% в пределах лимита, остаток до 4,52% передан руководителю продаж, маржа проверена движком.">
+            <figcaption>Пример сделки в интерфейсе A2A Маркет</figcaption>
+          </figure>
+        </li>
+
+        <li class="step has-shot reveal">
+          <div class="step-marker" aria-hidden="true">4</div>
+          <div class="step-body">
+            <h3>Выбор</h3>
+            <dl class="roles">
+              <div><dt>Делает система</dt><dd>Сравнивает предложения с учётом покрытия позиций и доставки и объясняет, почему выбран не самый дешёвый вариант.</dd></div>
+              <div><dt>Участвует человек</dt><dd>Покупку выше порога утверждает сотрудник.</dd></div>
+            </dl>
+            <p class="rule"><span class="rule-code">ПК-1</span> Покупка выше порога → утверждение сотрудником</p>
+            <p class="fact">В этом примере закрыты <strong>16 из 16</strong> позиций, корзина из двух поставщиков — <strong>170 000,15 ₽</strong> с доставкой.</p>
+          </div>
+          <figure class="browser step-shot">
+            <div class="browser-bar" aria-hidden="true"><span></span><span></span><span></span></div>
+            <img src="assets/img/approval-sm.webp" srcset="assets/img/approval-sm.webp 800w, assets/img/approval-lg.webp 1400w" sizes="(min-width: 1024px) 560px, 100vw" width="1400" height="693" loading="lazy" decoding="async"
+                 alt="Карточка «Утверждение покупки» на 170 000,15 ₽ с доставкой: два поставщика, закрыто 16 из 16 строк, блок «Почему не самый дешёвый» и кнопки «Утвердить» и «Отклонить».">
+            <figcaption>Пример сделки в интерфейсе A2A Маркет</figcaption>
+          </figure>
+        </li>
+
+        <li class="step reveal">
+          <div class="step-marker" aria-hidden="true">5</div>
+          <div class="step-body">
+            <h3>Заказ</h3>
+            <dl class="roles">
+              <div><dt>Делает система</dt><dd>Агент готовит черновик заказа.</dd></div>
+              <div><dt>Участвует человек</dt><dd>Сотрудник проверяет черновик и отправляет заказ.</dd></div>
+            </dl>
+          </div>
+        </li>
+
+        <li class="step shot-wide reveal">
+          <div class="step-marker" aria-hidden="true">6</div>
+          <div class="step-body">
+            <h3>Исполнение</h3>
+            <dl class="roles">
+              <div><dt>Делает система</dt><dd>Готовит счёт, спецификацию и УПД, показывает статус заказа и поставки.</dd></div>
+              <div><dt>Участвует человек</dt><dd>Подписывает документы — подпись всегда за человеком.</dd></div>
+            </dl>
+          </div>
+          <figure class="browser step-shot">
+            <div class="browser-bar" aria-hidden="true"><span></span><span></span><span></span></div>
+            <img src="assets/img/execution-sm.webp" srcset="assets/img/execution-sm.webp 800w, assets/img/execution-lg.webp 1600w" sizes="(min-width: 1200px) 1100px, 100vw" width="1600" height="151" loading="lazy" decoding="async"
+                 alt="Карточка сделки на этапе «Исполнение»: шкала этапов, где уже пройдены запрос, предложения, торг, выбор и заказ.">
+            <figcaption>Пример сделки в интерфейсе A2A Маркет</figcaption>
+          </figure>
+        </li>
+
+        <li class="step reveal">
+          <div class="step-marker" aria-hidden="true">7</div>
+          <div class="step-body">
+            <h3>Закрытие</h3>
+            <dl class="roles">
+              <div><dt>Делает система</dt><dd>Закрывает сделку и сохраняет историю решений в журнале.</dd></div>
+              <div><dt>Участвует человек</dt><dd>Покупатель принимает поставку.</dd></div>
+            </dl>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Возможности -->
+  <section class="section" id="features" aria-labelledby="features-title">
+    <div class="container">
+      <h2 id="features-title">Что умеет A2A Маркет</h2>
+      <p class="section-lead">Вся сделка — от заявки до закрытия — проходит в одном месте: агенты готовят и сравнивают предложения, движок правил следит за условиями, сотрудники принимают ключевые решения.</p>
+      <div class="grid-4 facts">
+        <div class="fact-card"><p class="stat-value">7 этапов</p><p>сделки в одном окне: от запроса до закрытия</p></div>
+        <div class="fact-card"><p class="stat-value">16 из 16</p><p>позиций заявки закрыто в примере сделки</p></div>
+        <div class="fact-card"><p class="stat-value">170 000,15 ₽</p><p>корзина из двух поставщиков с доставкой</p></div>
+        <div class="fact-card"><p class="stat-value">166</p><p>автотестов проверяют движок правил</p></div>
+      </div>
+      <ul class="capabilities">
+        <li>Разбор заявки и подбор поставщиков по каталогам</li>
+        <li>КП агентов поставщиков по правилам компании</li>
+        <li>Запрос поставщику вне площадки письмом, ответ — в сделку</li>
+        <li>Торг в пределах лимита и передача остатка руководителю</li>
+        <li>Сравнение предложений с объяснением выбора</li>
+        <li>Проверки «состояние» и «мандат», журнал решений</li>
+        <li>Счёт, спецификация и УПД по сделке</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 6. Кому полезно -->
+  <section class="section section-alt" id="audience" aria-labelledby="audience-title">
+    <div class="container">
+      <h2 id="audience-title">Кому полезно</h2>
+      <div class="grid-3">
+        <article class="card">
+          <h3>Производственные предприятия</h3>
+          <p>Сопоставимые предложения и полная стоимость с доставкой без ручного свода.</p>
+        </article>
+        <article class="card">
+          <h3>Сервисные и ремонтные компании</h3>
+          <p>Быстрый подбор позиций под ремонт, прозрачный статус заявки.</p>
+        </article>
+        <article class="card">
+          <h3>Поставщики и региональные дистрибьюторы</h3>
+          <p>КП по правилам компании, меньше ошибок, скидки и исключения через согласование.</p>
+        </article>
+      </div>
+      <p class="segment">Первый сегмент — промышленные комплектующие и товары для эксплуатации и ремонта оборудования: подшипники, уплотнения, приводы, крепёж, запчасти.</p>
+    </div>
+  </section>
+
+  <!-- 7. Тарифы -->
+  <section class="section" id="pricing" aria-labelledby="pricing-title">
+    <div class="container">
+      <h2 id="pricing-title">Тарифы</h2>
+      <p class="section-lead">Выберите подписку и оставьте заявку — команда свяжется с вами и уточнит условия подключения.</p>
+      <div class="grid-2 plans" id="plans">
+        <!-- Карточки собираются из config.js. Без JavaScript показывается этот запасной вариант. -->
+        <article class="card plan">
+          <h3 class="plan-name">Подписка 15 000 ₽</h3>
+          <p class="plan-price"><span class="price">15 000 ₽</span> <span class="period">в месяц</span></p>
+          <p class="plan-note">Состав возможностей и условия подключения уточняются при обсуждении заявки</p>
+          <a class="btn btn-primary plan-btn" href="#apply">Выбрать подписку</a>
+        </article>
+        <article class="card plan">
+          <h3 class="plan-name">Подписка 25 000 ₽</h3>
+          <p class="plan-price"><span class="price">25 000 ₽</span> <span class="period">в месяц</span></p>
+          <p class="plan-note">Состав возможностей и условия подключения уточняются при обсуждении заявки</p>
+          <a class="btn btn-primary plan-btn" href="#apply">Выбрать подписку</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Форма -->
+  <section class="section section-alt" id="apply" aria-labelledby="apply-title">
+    <div class="container container-narrow">
+      <h2 id="apply-title">Заявка на подписку A2A Маркет</h2>
+      <p class="section-lead">Поля со звёздочкой обязательны. Данные сохраняются только в этой вкладке браузера, пока вы не отправите заявку.</p>
+
+      <noscript><p class="form-alert">Для отправки формы нужен JavaScript. Вы можете написать нам на почту, указанную внизу страницы.</p></noscript>
+
+      <form class="apply-form" id="apply-form" novalidate>
+        <fieldset class="field" id="field-plan">
+          <legend>Тариф <span class="req" aria-hidden="true">*</span></legend>
+          <div class="segmented" id="plan-options">
+            <!-- варианты собираются из config.js -->
+          </div>
+          <p class="field-error" id="plan-error" hidden></p>
+        </fieldset>
+
+        <div class="field">
+          <label for="f-org">Наименование организации или ИП <span class="req" aria-hidden="true">*</span></label>
+          <input id="f-org" name="organization" type="text" autocomplete="organization" required aria-describedby="f-org-error">
+          <p class="field-error" id="f-org-error" hidden></p>
+        </div>
+
+        <div class="field">
+          <label for="f-inn">ИНН <span class="req" aria-hidden="true">*</span></label>
+          <div class="inn-row">
+            <input id="f-inn" name="inn" type="text" inputmode="numeric" maxlength="12" autocomplete="off" required aria-describedby="f-inn-hint f-inn-error">
+            <button class="btn btn-secondary btn-small" type="button" id="inn-lookup" hidden>Найти организацию</button>
+          </div>
+          <p class="field-hint" id="f-inn-hint">10 цифр для организации, 12 — для ИП</p>
+          <div class="inn-result" id="inn-result" role="status" aria-live="polite"></div>
+          <p class="field-error" id="f-inn-error" hidden></p>
+        </div>
+
+        <fieldset class="field" id="field-role" aria-describedby="role-error">
+          <legend>Роль компании <span class="req" aria-hidden="true">*</span></legend>
+          <div class="choices">
+            <label class="choice"><input type="radio" name="role" value="Закупщик" required> Закупщик</label>
+            <label class="choice"><input type="radio" name="role" value="Поставщик или дистрибьютор"> Поставщик или дистрибьютор</label>
+            <label class="choice"><input type="radio" name="role" value="Обе стороны"> Обе стороны</label>
+            <label class="choice"><input type="radio" name="role" value="Другое"> Другое</label>
+          </div>
+          <p class="field-error" id="role-error" hidden></p>
+        </fieldset>
+
+        <div class="field">
+          <label for="f-sphere">Сфера деятельности <span class="req" aria-hidden="true">*</span></label>
+          <select id="f-sphere" name="sphere" required aria-describedby="f-sphere-error">
+            <option value="">Выберите вариант</option>
+            <option>Производство</option>
+            <option>Поставка промкомплектующих</option>
+            <option>Сервис и ремонт оборудования</option>
+            <option>Строительство</option>
+            <option>Другое</option>
+          </select>
+          <p class="field-error" id="f-sphere-error" hidden></p>
+        </div>
+
+        <div class="field" id="sphere-other-wrap" hidden>
+          <label for="f-sphere-other">Ваша сфера деятельности <span class="req" aria-hidden="true">*</span></label>
+          <input id="f-sphere-other" name="sphereOther" type="text" aria-describedby="f-sphere-other-error">
+          <p class="field-error" id="f-sphere-other-error" hidden></p>
+        </div>
+
+        <div class="field">
+          <label for="f-name">Фамилия и имя контактного лица <span class="req" aria-hidden="true">*</span></label>
+          <input id="f-name" name="contactName" type="text" autocomplete="name" required aria-describedby="f-name-error">
+          <p class="field-error" id="f-name-error" hidden></p>
+        </div>
+
+        <div class="grid-form">
+          <div class="field">
+            <label for="f-phone">Рабочий телефон <span class="req" aria-hidden="true">*</span></label>
+            <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__" required aria-describedby="f-phone-error">
+            <p class="field-error" id="f-phone-error" hidden></p>
+          </div>
+          <div class="field">
+            <label for="f-email">Рабочая электронная почта <span class="req" aria-hidden="true">*</span></label>
+            <input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" required aria-describedby="f-email-error">
+            <p class="field-error" id="f-email-error" hidden></p>
+          </div>
+        </div>
+
+        <details class="more" id="more-details">
+          <summary>Рассказать о задаче подробнее</summary>
+          <div class="more-body">
+            <div class="grid-form">
+              <div class="field">
+                <label for="f-position">Должность</label>
+                <input id="f-position" name="position" type="text" autocomplete="organization-title">
+              </div>
+              <div class="field">
+                <label for="f-region">Регион</label>
+                <input id="f-region" name="region" type="text" autocomplete="address-level1">
+              </div>
+            </div>
+            <div class="field">
+              <label for="f-task">Описание задачи</label>
+              <textarea id="f-task" name="task" rows="4"></textarea>
+            </div>
+            <div class="grid-form">
+              <div class="field">
+                <label for="f-volume">Примерное количество заявок в месяц</label>
+                <select id="f-volume" name="requestsPerMonth">
+                  <option value="">Не указано</option>
+                  <option>До 10</option>
+                  <option>10–50</option>
+                  <option>50–200</option>
+                  <option>Больше 200</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="f-start">Желаемый срок подключения</label>
+                <select id="f-start" name="startTime">
+                  <option value="">Не указано</option>
+                  <option>В ближайший месяц</option>
+                  <option>Через 1–3 месяца</option>
+                  <option>Позже</option>
+                  <option>Пока изучаем</option>
+                </select>
+              </div>
+            </div>
+            <fieldset class="field">
+              <legend>Предпочтительный способ связи</legend>
+              <div class="choices choices-inline">
+                <label class="choice"><input type="radio" name="contactMethod" value="Телефон"> Телефон</label>
+                <label class="choice"><input type="radio" name="contactMethod" value="Почта"> Почта</label>
+                <label class="choice"><input type="radio" name="contactMethod" value="Telegram"> Telegram</label>
+              </div>
+            </fieldset>
+            <div class="field" id="telegram-wrap" hidden>
+              <label for="f-telegram">Ник в Telegram</label>
+              <input id="f-telegram" name="telegram" type="text" placeholder="@username">
+            </div>
+          </div>
+        </details>
+
+        <!-- Ловушка для ботов: людям не видна -->
+        <div class="hp" aria-hidden="true">
+          <label for="f-website">Сайт</label>
+          <input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off">
+        </div>
+
+        <div class="field consent">
+          <label class="choice">
+            <input type="checkbox" id="f-consent" name="consent" aria-describedby="f-consent-error">
+            <span>Я согласен на обработку персональных данных в соответствии с <a href="consent.html" target="_blank" rel="noopener">согласием</a> и <a href="privacy.html" target="_blank" rel="noopener">политикой обработки персональных данных</a> <span class="req" aria-hidden="true">*</span></span>
+          </label>
+          <p class="field-error" id="f-consent-error" hidden></p>
+        </div>
+
+        <p class="mail-hint" id="mail-hint" hidden>Заявка будет отправлена письмом из вашей почты.</p>
+
+        <div class="submit-row">
+          <button class="btn btn-primary" type="submit" id="submit-btn">Отправить заявку</button>
+          <p class="submit-note">Команда свяжется с вами, чтобы уточнить задачи компании и условия подключения.</p>
+        </div>
+
+        <div class="form-status" id="form-status" role="status" aria-live="polite" tabindex="-1"></div>
+      </form>
+    </div>
+  </section>
+
+  <!-- 9. Частые вопросы -->
+  <section class="section" id="faq" aria-labelledby="faq-title">
+    <div class="container container-narrow">
+      <h2 id="faq-title">Частые вопросы</h2>
+      <div class="faq">
+        <details>
+          <summary>Как проходит подключение?</summary>
+          <div class="faq-body"><p>После заявки команда свяжется с вами, разберёт задачи компании и предложит сценарий работы на ваших данных. Порядок и сроки подключения согласуем отдельно с каждой компанией.</p></div>
+        </details>
+        <details>
+          <summary>Какие данные понадобятся?</summary>
+          <div class="faq-body"><p>Каталог товаров, прайс, правила скидок и согласований и несколько обезличенных заявок. По ним мы настроим правила для агентов и проверим сценарий на ваших позициях.</p></div>
+        </details>
+        <details>
+          <summary>Как участвуют сотрудники?</summary>
+          <div class="faq-body"><p>Агенты действуют по мандату, который задаёт компания. Скидки сверх лимита, покупки выше порога и спорные случаи уходят сотрудникам готовыми карточками. Заказ отправляет и документы подписывает человек. Все решения видны в журнале.</p></div>
+        </details>
+        <details>
+          <summary>Как вы работаете с каталогом?</summary>
+          <div class="faq-body"><p>Агент поставщика сопоставляет позиции заявки с каталогом и готовит КП по правилам компании. Поставщик, которого нет на площадке, получает запрос письмом, а его ответ добавляется в сделку. Формат загрузки каталога и обмен данными с вашей учётной системой обсудим при подключении.</p></div>
+        </details>
+        <details>
+          <summary>Что входит в тарифы?</summary>
+          <div class="faq-body"><p>Состав возможностей и условия подключения для каждой подписки уточняются при обсуждении заявки. Заявка ни к чему не обязывает: это не договор и не оплата.</p></div>
+        </details>
+        <details>
+          <summary>Что будет после заявки?</summary>
+          <div class="faq-body"><p>Команда свяжется с вами по указанным контактам, уточнит задачи компании, согласует доступный сценарий и условия подключения.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- 10. Подвал -->
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <p class="footer-brand"><span data-config="brand.name">A2A Маркет</span></p>
+      <p class="footer-status"><span class="dot" aria-hidden="true"></span>Приём заявок на подключение открыт</p>
+    </div>
+    <div>
+      <h2 class="footer-title">Контакты</h2>
+      <ul class="footer-list">
+        <li>Почта: <a data-config-mailto="contacts.email" data-config="contacts.email" href="mailto:denkonov755@gmail.com">denkonov755@gmail.com</a></li>
+        <li>VK: <a data-config-href="contacts.vkUrl" data-config="contacts.vkLabel" href="https://vk.ru/horate" target="_blank" rel="noopener">vk.ru/horate</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="footer-title">Документы</h2>
+      <ul class="footer-list">
+        <li><a href="privacy.html">Политика обработки персональных данных</a></li>
+        <li><a href="consent.html">Согласие на обработку персональных данных</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <p>© 2026 A2A Маркет</p>
+  </div>
+</footer>
+</body>
+</html>
