@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>A2A Маркет — закупки и КП с поддержкой ИИ-агентов</title>
   <meta name="description" content="A2A Маркет помогает закупщикам и поставщикам обрабатывать заявки, сравнивать условия и согласовывать сделки в рамках заданных правил. Открыт приём заявок на подключение.">
-  <meta name="theme-color" content="#2F7A52">
+  <meta name="theme-color" content="#4B7756">
   <meta property="og:title" content="A2A Маркет — агентный маркетплейс закупок">
   <meta property="og:description" content="Закупки и коммерческие предложения с поддержкой ИИ-агентов. Открыт приём заявок на подключение.">
   <meta property="og:type" content="website">
@@ -30,15 +30,14 @@
 <header class="site-header" id="top">
   <div class="container header-inner">
     <a class="logo" href="#top" aria-label="A2A Маркет — в начало страницы">
-      <svg class="logo-mark" viewBox="0 0 40 40" width="40" height="40" aria-hidden="true" focusable="false"><rect width="40" height="40" rx="9" fill="#2F7A52"/><path d="M11 15h17m-5-5 5 5-5 5M29 25H12m5-5-5 5 5 5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <svg class="logo-mark" viewBox="0 0 40 40" width="40" height="40" aria-hidden="true" focusable="false"><rect width="40" height="40" rx="9" fill="#4B7756"/><path d="M11 15h17m-5-5 5 5-5 5M29 25H12m5-5-5 5 5 5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
       <span class="logo-text">
         <span class="logo-name" data-config="brand.name">A2A Маркет</span>
         <span class="logo-tagline" data-config="brand.tagline">агентный маркетплейс закупок</span>
       </span>
     </a>
-    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+    <button class="menu-toggle" type="button" aria-label="Меню" aria-expanded="false" aria-controls="site-nav">
       <span class="menu-toggle-bars" aria-hidden="true"></span>
-      <span class="menu-toggle-label">Меню</span>
     </button>
     <nav class="site-nav" id="site-nav" aria-label="Основная навигация">
       <ul>
@@ -57,7 +56,7 @@
   <section class="hero" aria-labelledby="hero-title">
     <div class="container hero-grid">
       <div class="hero-text">
-        <h1 id="hero-title">Закупки и коммерческие предложения с&nbsp;поддержкой <span class="nowrap">ИИ-агентов</span></h1>
+        <h1 id="hero-title">Закупки и&nbsp;коммерческие предложения <span class="hero-support">с&nbsp;поддержкой <span class="nowrap">ИИ-агентов</span></span></h1>
         <p class="lead">A2A Маркет помогает закупщикам и поставщикам обрабатывать заявки, сравнивать условия и согласовывать сделки в рамках заданных правил.</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#pricing">Выбрать подписку</a>
@@ -99,7 +98,7 @@
       <ul class="consequences">
         <li>
           <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M12 3 2 20h20L12 3Z"/><path d="M12 10v4M12 17h.01"/></svg>
-          Ошибки в цене, количестве или упаковке
+          Ошибки в КП
         </li>
         <li>
           <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="m9 9 6 6M15 9l-6 6"/></svg>
@@ -117,15 +116,14 @@
 
       <div class="grid-2 stats">
         <div class="stat">
-          <p class="stat-value">59,7%</p>
-          <p class="stat-label">поставщиков сталкивались с ошибками в КП за 30 дней <span class="muted">(n = 67)</span></p>
+          <p class="stat-value"><span>59,7%</span></p>
+          <p class="stat-label">поставщиков столкнулись с ошибками в КП за 30 дней</p>
         </div>
         <div class="stat">
-          <p class="stat-value">34%</p>
-          <p class="stat-label">закупщиков назвали главным последствием сдвиг сроков закупки или работ <span class="muted">(n = 38)</span></p>
+          <p class="stat-value"><span>34%</span></p>
+          <p class="stat-label">закупщиков назвали сдвиг сроков закупки или работ главным последствием</p>
         </div>
       </div>
-      <p class="source">Опрос участников закупок, 105 ответов, 2026. Плюс 25 интервью.</p>
     </div>
   </section>
 
@@ -156,7 +154,6 @@
         <li>Соблюдение коммерческих условий</li>
         <li>Сопоставимые предложения</li>
         <li>Прозрачный статус заявки</li>
-        <li>И дополнительно — экономия времени на рутине</li>
       </ul>
     </div>
   </section>
@@ -339,13 +336,13 @@
       <div class="grid-2 plans" id="plans">
         <!-- Карточки собираются из config.js. Без JavaScript показывается этот запасной вариант. -->
         <article class="card plan">
-          <h3 class="plan-name">Подписка 15 000 ₽</h3>
+          <h3 class="plan-name">Базовый</h3>
           <p class="plan-price"><span class="price">15 000 ₽</span> <span class="period">в месяц</span></p>
           <p class="plan-note">Состав возможностей и условия подключения уточняются при обсуждении заявки</p>
           <a class="btn btn-primary plan-btn" href="#apply">Выбрать подписку</a>
         </article>
         <article class="card plan">
-          <h3 class="plan-name">Подписка 25 000 ₽</h3>
+          <h3 class="plan-name">Плюс</h3>
           <p class="plan-price"><span class="price">25 000 ₽</span> <span class="period">в месяц</span></p>
           <p class="plan-note">Состав возможностей и условия подключения уточняются при обсуждении заявки</p>
           <a class="btn btn-primary plan-btn" href="#apply">Выбрать подписку</a>
@@ -505,11 +502,9 @@
           <p class="field-error" id="f-consent-error" hidden></p>
         </div>
 
-        <p class="mail-hint" id="mail-hint" hidden>Заявка будет отправлена письмом из вашей почты.</p>
-
         <div class="submit-row">
-          <button class="btn btn-primary" type="submit" id="submit-btn">Отправить заявку</button>
-          <p class="submit-note">Команда свяжется с вами, чтобы уточнить задачи компании и условия подключения.</p>
+          <button class="btn btn-primary" type="submit" id="submit-btn" aria-describedby="submit-note">Отправить заявку</button>
+          <p class="submit-note" id="submit-note">Команда свяжется с вами, чтобы обсудить задачу и условия подключения.</p>
         </div>
 
         <div class="form-status" id="form-status" role="status" aria-live="polite" tabindex="-1"></div>

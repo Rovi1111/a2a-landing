@@ -4,7 +4,7 @@
   'use strict';
 
   var CFG = window.A2A_CONFIG || {};
-  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var motionPreference = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
 
   function get(path) {
     return String(path).split('.').reduce(function (o, k) { return o == null ? undefined : o[k]; }, CFG);
@@ -114,19 +114,74 @@
   }
 
   /* ---------- Плавное появление ---------- */
+  function initStatusRipple() {
+    var dot = $('.hero-note .dot');
+    if (!dot || !('IntersectionObserver' in window)) return;
+    var io = new IntersectionObserver(function (entries) {
+      dot.classList.toggle('is-pulsing', entries[entries.length - 1].isIntersecting);
+    });
+    io.observe(dot);
+  }
+
   function initReveal() {
-    var items = $$('.reveal');
-    if (!items.length) return;
-    if (reduceMotion || !('IntersectionObserver' in window)) {
-      items.forEach(function (n) { n.classList.add('is-visible'); });
-      return;
-    }
+    var items = $$('.timeline .reveal > .step-body, .timeline .reveal > .step-shot');
+    if (!items.length || (motionPreference && motionPreference.matches) || !('IntersectionObserver' in window)) return;
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
-        if (en.isIntersecting) { en.target.classList.add('is-visible'); io.unobserve(en.target); }
+        if (en.isIntersecting && en.intersectionRatio >= 0.12) {
+          en.target.classList.remove('reveal-pending');
+          io.unobserve(en.target);
+        }
       });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
-    items.forEach(function (n) { io.observe(n); });
+    }, { rootMargin: '0px 0px -4% 0px', threshold: 0.12 });
+    items.forEach(function (item) {
+      item.classList.add('reveal-pending');
+      io.observe(item);
+    });
+  }
+
+  function initStatCounters() {
+    var stats = $('.stats');
+    if (!stats || (motionPreference && motionPreference.matches) || !('IntersectionObserver' in window)) return;
+
+    var counters = [];
+    $$('.stat-value > span', stats).forEach(function (total) {
+      var value = total.textContent.trim().match(/^(\d+)(?:,(\d+))?%$/);
+      if (!value) return;
+      var precision = value[2] ? value[2].length : 0;
+      counters.push({
+        total: total,
+        value: parseFloat(value[0].replace(',', '.')),
+        precision: precision,
+        ticker: el('span', { 'class': 'stat-ticker', 'aria-hidden': 'true' })
+      });
+    });
+    if (!counters.length) return;
+
+    var io = new IntersectionObserver(function (entries) {
+      if (entries[0].intersectionRatio < 0.25) return;
+      io.disconnect();
+      if (motionPreference && motionPreference.matches) return;
+
+      counters.forEach(function (counter) {
+        counter.ticker.textContent = (0).toFixed(counter.precision).replace('.', ',') + '%';
+        counter.total.before(counter.ticker);
+      });
+      var start = performance.now();
+      requestAnimationFrame(function tick(now) {
+        var progress = Math.max(0, (now - start) / 1600);
+        if (progress >= 1 || (motionPreference && motionPreference.matches)) {
+          counters.forEach(function (counter) { counter.ticker.remove(); });
+          return;
+        }
+        var eased = progress * progress * (3 - 2 * progress);
+        counters.forEach(function (counter) {
+          counter.ticker.textContent = (counter.value * eased).toFixed(counter.precision).replace('.', ',') + '%';
+        });
+        requestAnimationFrame(tick);
+      });
+    }, { threshold: 0.25 });
+    io.observe(stats);
   }
 
   /* ---------- Тарифы ---------- */
@@ -193,7 +248,7 @@
     input.checked = true;
     input.dispatchEvent(new Event('change', { bubbles: true }));
     var target = $('#apply');
-    if (target) target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+    if (target) target.scrollIntoView({ behavior: motionPreference && motionPreference.matches ? 'auto' : 'smooth', block: 'start' });
     try { input.focus({ preventScroll: true }); } catch (e) { input.focus(); }
   }
 
@@ -272,7 +327,6 @@
     var attempted = false;
 
     var mailMode = !CFG.formEndpoint;
-    $('#mail-hint').hidden = !mailMode;
 
     // Источник перехода и UTM запоминаем при первом заходе в этой вкладке
     if (!session.get('a2a-ref')) session.set('a2a-ref', { referrer: document.referrer || '' });
@@ -730,7 +784,9 @@
     bindConfig();
     bindLegal();
     initMenu();
+    initStatusRipple();
     initReveal();
+    initStatCounters();
     renderPlans();
     initForm();
   }
